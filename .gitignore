@@ -30,8 +30,10 @@ cv.md
 *.sln
 *.sw?
 
-# Claude
-.claude/
+# Claude (settings.json and rules/ are tracked for cloud sessions; CLAUDE.md stays local)
+.claude/*
+!.claude/settings.json
+!.claude/rules/
 CLAUDE.md
 .codex/
 AGENTS.md
