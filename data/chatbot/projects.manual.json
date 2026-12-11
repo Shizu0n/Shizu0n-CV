@@ -233,8 +233,8 @@
     "display_name": "Referral System",
     "status": "completed",
     "aliases": ["referral system", "referralsystem", "sistema de indicação", "sistema de indicacao", "indicação", "indicacao"],
-    "summary_pt": "Sistema full stack de indicação com React, TypeScript, NestJS, SQLite e autenticação JWT, construído para demonstrar fluxo de usuários, autenticação e modelagem relacional recursiva.",
-    "summary_en": "Full-stack referral system with React, TypeScript, NestJS, SQLite, and JWT authentication, built to demonstrate user flows, authentication, and recursive relational modeling.",
+    "summary_pt": "Sistema full stack de indicação com React, TypeScript, NestJS, TypeORM, SQLite e autenticação JWT, construído para demonstrar fluxo de usuários, autenticação e modelagem relacional recursiva.",
+    "summary_en": "Full-stack referral system with React, TypeScript, NestJS, TypeORM, SQLite, and JWT authentication, built to demonstrate user flows, authentication, and recursive relational modeling.",
     "problem": {
       "pt": "Sistemas de indicação precisam registrar usuários com segurança, preservar vínculo entre indicado e quem indicou, e expor isso de forma simples para o usuário.",
       "en": "Referral systems need to register users securely, preserve the relationship between the invited user and the referrer, and expose that flow simply to the user."

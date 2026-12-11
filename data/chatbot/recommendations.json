@@ -206,8 +206,8 @@
     },
     {
       "project_id": "referral-system",
-      "summary_pt": "O único projeto NestJS do portfólio, construído para praticar NestJS e autenticação full stack em TypeScript, com escopo de produto mais enxuto que o Delivery System.",
-      "summary_en": "The only NestJS project in the portfolio, built to practice NestJS and full-stack authentication in TypeScript, with a leaner product scope than Delivery System.",
+      "summary_pt": "O único projeto NestJS do portfólio, construído para praticar NestJS e autenticação full stack em TypeScript com modelagem TypeORM, e escopo de produto mais enxuto que o Delivery System.",
+      "summary_en": "The only NestJS project in the portfolio, built to practice NestJS and full-stack authentication in TypeScript with TypeORM modeling, and a leaner product scope than Delivery System.",
       "scores": {
         "completeness": {
           "score": 4,
