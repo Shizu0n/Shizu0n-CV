@@ -30,11 +30,11 @@ cv.md
 *.sln
 *.sw?
 
-# Claude (settings.json and the root CLAUDE.md are tracked for cloud sessions)
+# Claude (settings.json and rules/ are tracked for cloud sessions; CLAUDE.md stays local)
 .claude/*
 !.claude/settings.json
+!.claude/rules/
 CLAUDE.md
-!/CLAUDE.md
 .codex/
 AGENTS.md
 AI_SESSION_CACHE/
