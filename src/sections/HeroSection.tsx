@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { useTranslation } from '../contexts/TranslationContext'
 import { caseHash } from './caseRoute'
 
@@ -29,17 +30,19 @@ export default function HeroSection() {
         </div>
         <p className="hero-status" data-reveal>{t('hero.status')}</p>
 
-        <table className="results" data-reveal>
-          <caption className="visually-hidden">{t('hero.results.caption')}</caption>
-          <tbody>
-            {RESULTS.map(({ key, target }) => (
-              <tr key={key}>
-                <td><a href={target}>{t(`${key}.what`)}</a></td>
-                <td>{t(`${key}.value`)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ul className="results" aria-label={t('hero.results.caption')} data-reveal>
+          {RESULTS.map(({ key, target }, index) => (
+            <li key={key} style={{ '--row-i': index } as CSSProperties}>
+              <a className="results-row" href={target}>
+                <span className="results-what">
+                  {t(`${key}.what`)}
+                  <span className="results-arrow" aria-hidden="true">↗</span>
+                </span>
+                <span className="results-val">{t(`${key}.value`)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

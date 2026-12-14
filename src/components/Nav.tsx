@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from '../contexts/TranslationContext'
+import { reduceMotion } from '../scrolly/motion'
 import { useBotChapter } from './ChatBot'
 
 const LINKS = [
@@ -43,10 +44,15 @@ export default function Nav() {
 
   const toggleTheme = () => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
-    document.documentElement.dataset.theme = next
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[next])
-    try { localStorage.setItem('theme', next) } catch { /* private mode: the choice lasts this visit */ }
-    setTheme(next)
+    const apply = () => {
+      document.documentElement.dataset.theme = next
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[next])
+      try { localStorage.setItem('theme', next) } catch { /* private mode: the choice lasts this visit */ }
+      setTheme(next)
+    }
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown }
+    if (doc.startViewTransition && !reduceMotion()) doc.startViewTransition(apply)
+    else apply()
   }
 
   const toggles = (

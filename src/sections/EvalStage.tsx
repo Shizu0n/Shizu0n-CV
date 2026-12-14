@@ -29,7 +29,7 @@ export default function EvalStage({ scroller }: { scroller: RefObject<HTMLElemen
     const cells = Array.from(gridRef.current!.children) as HTMLElement[]
     const reduce = reduceMotion()
     const cache: string[] = []
-    let shown = 0, text = '', raf = 0
+    let shown = 0, text = '', raf = 0, running = false
 
     const draw = (front: number, appear: number) => cells.forEach((c, k) => {
       const a = reduce ? 1 : clamp(appear * 1.6 - WAVE[k] * 0.6)
@@ -46,24 +46,48 @@ export default function EvalStage({ scroller }: { scroller: RefObject<HTMLElemen
 
     const update = () => {
       const sc = scroller.current
-      if (!sc) return null
+      if (!sc) return { el: null, moving: false }
       const r = root.getBoundingClientRect(), top = sc.getBoundingClientRect().top
-      if (r.bottom < top || r.top > top + sc.clientHeight) return null
+      if (r.bottom < top || r.top > top + sc.clientHeight) return { el: null, moving: false }
       const pin = parseFloat(getComputedStyle(stage).top) || 0
       const p = clamp((top + pin - r.top) / (r.height - stage.offsetHeight))
       shown = reduce ? p : shown + (p - shown) * LERP
+      const moving = !reduce && Math.abs(p - shown) >= 0.0004
+      if (!moving) shown = p
       const front = clamp((shown - 0.36) / 0.5) * TUNED
       draw(front, clamp(shown / 0.2))
       count.textContent = String(front < 1 ? BASE : Math.round(front))
       bar.style.transform = `scaleX(${shown})`
       const next = labels[front < 1 ? 0 : front >= TUNED - 0.5 ? 2 : 1]
       if (next !== text) { text = next; label.textContent = next; swapIn(label) }
-      return count
+      return { el: count, moving }
     }
 
-    const frame = () => { raf = requestAnimationFrame(frame); setLook(update()) }
-    raf = requestAnimationFrame(frame)
-    return () => { cancelAnimationFrame(raf); setLook(null) }
+    const frame = () => {
+      raf = 0
+      running = false
+      const res = update()
+      setLook(res.el)
+      if (res.moving) {
+        running = true
+        raf = requestAnimationFrame(frame)
+      }
+    }
+    const kick = () => {
+      if (running) return
+      running = true
+      raf = requestAnimationFrame(frame)
+    }
+    const sc = scroller.current
+    kick()
+    sc?.addEventListener('scroll', kick, { passive: true })
+    addEventListener('resize', kick, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      sc?.removeEventListener('scroll', kick)
+      removeEventListener('resize', kick)
+      setLook(null)
+    }
   }, [t, scroller])
 
   return (

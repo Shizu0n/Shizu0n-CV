@@ -16,58 +16,78 @@ const featured = projects.filter(project => PROJECT_PRESENTATION[project.id].tie
 const more = projects.filter(project => PROJECT_PRESENTATION[project.id].tier === 'more')
 const featuredIds = featured.map(project => project.id)
 
-type Entry = { el: HTMLElement; slot: HTMLElement; k: number; shown: number; tx: number; ty: number; tilt: { x: number; y: number } }
+type Entry = { el: HTMLElement; slot: HTMLElement; k: number; shown: number }
 
-/** Cards fly in from offset, tilted positions as they enter, then settle; a settled card leans toward the pointer. */
+/** Cards rise cleanly into place on scroll; pointer movement updates the radial border trace. */
 function useCardEntrance(rootRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const root = rootRef.current
     if (!root) return undefined
     const reduce = reduceMotion()
     const entries: Entry[] = Array.from(root.querySelectorAll<HTMLElement>('.card-slot, .mini')).map((slot, k) => ({
-      el: slot.classList.contains('mini') ? slot : (slot.firstElementChild as HTMLElement), slot, k, shown: reduce ? 1 : 0, tx: 0, ty: 0, tilt: { x: 0, y: 0 },
+      el: slot.classList.contains('mini') ? slot : (slot.firstElementChild as HTMLElement), slot, k, shown: reduce ? 1 : 0,
     }))
     const cleanups: (() => void)[] = []
     if (finePointer() && !reduce) {
       for (const c of entries) {
         if (!c.el.classList.contains('card')) continue
         const move = (e: PointerEvent) => {
-          if (c.shown < 0.98) return
           const r = c.el.getBoundingClientRect()
-          c.tilt = { x: ((e.clientY - r.top) / r.height - 0.5) * -6, y: ((e.clientX - r.left) / r.width - 0.5) * 7 }
+          c.el.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(0)}px`)
+          c.el.style.setProperty('--my', `${(e.clientY - r.top).toFixed(0)}px`)
         }
-        const leave = () => { c.tilt = { x: 0, y: 0 } }
         c.el.addEventListener('pointermove', move)
-        c.el.addEventListener('pointerleave', leave)
-        cleanups.push(() => { c.el.removeEventListener('pointermove', move); c.el.removeEventListener('pointerleave', leave) })
+        cleanups.push(() => c.el.removeEventListener('pointermove', move))
       }
     }
+    if (reduce) return () => cleanups.forEach(f => f())
+
     let raf = 0
+    let running = false
     const frame = () => {
-      raf = requestAnimationFrame(frame)
+      raf = 0
+      running = false
       if (document.body.classList.contains('is-locked')) return
       const vh = innerHeight
+      let active = false
       for (const c of entries) {
         const r = c.slot.getBoundingClientRect()
-        if (r.top > vh + 200 || r.bottom < -200) continue
-        const target = reduce ? 1 : clamp((vh - r.top) / (vh * 0.5) - (c.k % 2) * 0.12)
-        c.shown += (target - c.shown) * 0.1
+        if (c.shown === 0 && r.top > vh + 200) continue
+        const target = clamp((vh - r.top) / (vh * 0.42) - (c.k % 2) * 0.1)
+        c.shown += (target - c.shown) * 0.14
         if (Math.abs(target - c.shown) < 0.001) c.shown = target
-        const e = easeOut(c.shown), side = c.k % 2 ? 1 : -1
+        else active = true
         const s = c.el.style
-        s.setProperty('--x', `${((1 - e) * side * 80).toFixed(1)}px`)
-        s.setProperty('--y', `${((1 - e) * 120).toFixed(1)}px`)
-        s.setProperty('--r', `${((1 - e) * side * 5).toFixed(2)}deg`)
-        s.setProperty('--sc', (0.9 + 0.1 * e).toFixed(3))
+        if (c.shown >= 1) {
+          s.removeProperty('--y')
+          s.removeProperty('--sc')
+          s.removeProperty('--op')
+          continue
+        }
+        const e = easeOut(c.shown)
+        s.setProperty('--y', `${((1 - e) * 24).toFixed(1)}px`)
+        s.setProperty('--sc', (0.985 + 0.015 * e).toFixed(4))
         s.setProperty('--op', clamp(c.shown * 1.6).toFixed(2))
-        c.tx += (c.tilt.x - c.tx) * 0.15
-        c.ty += (c.tilt.y - c.ty) * 0.15
-        s.setProperty('--tx', `${c.tx.toFixed(2)}deg`)
-        s.setProperty('--ty', `${c.ty.toFixed(2)}deg`)
+      }
+      if (active) {
+        running = true
+        raf = requestAnimationFrame(frame)
       }
     }
-    if (!reduce) raf = requestAnimationFrame(frame)
-    return () => { cancelAnimationFrame(raf); cleanups.forEach(f => f()) }
+    const kick = () => {
+      if (running) return
+      running = true
+      raf = requestAnimationFrame(frame)
+    }
+    kick()
+    addEventListener('scroll', kick, { passive: true })
+    addEventListener('resize', kick, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      removeEventListener('scroll', kick)
+      removeEventListener('resize', kick)
+      cleanups.forEach(f => f())
+    }
   }, [rootRef])
 }
 
@@ -78,6 +98,7 @@ export default function ProjectsSection() {
   const returnTo = useRef<HTMLElement | null>(null)
   const pushed = useRef(false)
   const [openId, setOpenId] = useState<string | null>(null)
+  const [stepDir, setStepDir] = useState<'next' | 'prev' | null>(null)
   const openRef = useRef<string | null>(null)
   useCardEntrance(sectionRef)
 
@@ -99,8 +120,12 @@ export default function ProjectsSection() {
     if (!panel || !featuredIds.includes(id)) return
     setOpenCase(id)
     if (openRef.current) {
-      // Moving between cases: swap the content in place.
+      // Moving between cases: swap the content with directional motion.
+      const prevIdx = featuredIds.indexOf(openRef.current)
+      const nextIdx = featuredIds.indexOf(id)
+      const dir = nextIdx === (prevIdx + 1) % featuredIds.length ? 'next' : 'prev'
       openRef.current = id
+      setStepDir(dir)
       setOpenId(id)
       history.replaceState(null, '', caseHash(id))
       panel.scrollTop = 0
@@ -108,10 +133,11 @@ export default function ProjectsSection() {
       return
     }
     openRef.current = id
+    setStepDir(null)
     returnTo.current = from ?? document.getElementById(`card-${id}`)
     setOpenId(id)
     panel.scrollTop = 0
-    document.body.classList.add('is-locked')
+    document.body.classList.add('is-locked', 'has-case')
     for (const e of document.querySelectorAll<HTMLElement>('#main-content, .nav')) e.inert = true
     panel.classList.add('is-open')
     if (push) { history.pushState({ case: id }, '', caseHash(id)); pushed.current = true }
@@ -140,12 +166,14 @@ export default function ProjectsSection() {
     const finish = () => {
       panel.classList.remove('is-open', 'is-shown', 'is-animating')
       setOpenId(null)
-      document.body.classList.remove('is-locked')
+      setStepDir(null)
+      document.body.classList.remove('is-locked', 'has-case')
       for (const e of document.querySelectorAll<HTMLElement>('#main-content, .nav')) e.inert = false
       const back = returnTo.current && document.contains(returnTo.current) ? returnTo.current : card
       const focusTarget = back?.matches('a, button') ? back : back?.querySelector<HTMLElement>('a.card-hit') ?? back
       focusTarget?.focus({ preventScroll: true })
     }
+    document.body.classList.remove('has-case')
     if (reduceMotion() || !r || r.bottom < 0 || r.top > innerHeight) finish()
     else {
       panel.classList.remove('is-shown')
@@ -219,12 +247,12 @@ export default function ProjectsSection() {
                       <p className="card-result"><strong>{p.headline.value[language]}</strong><span>{p.headline.label[language]}</span></p>
                     )}
                     <div className="card-actions">
-                      <a className="card-open card-hit t-label" href={caseHash(project.id)}>
-                        {t('projects.open')} <span aria-hidden="true">↗</span>
-                      </a>
                       <a className="card-code text-link t-label" href={project.github} target="_blank" rel="noopener noreferrer"
                         aria-label={`${project.name}: ${t('projects.code')}`}>
                         GitHub <span aria-hidden="true">↗</span>
+                      </a>
+                      <a className="card-open card-hit t-label" href={caseHash(project.id)}>
+                        {t('projects.open')} <span aria-hidden="true">↗</span>
                       </a>
                     </div>
                   </div>
@@ -264,7 +292,7 @@ export default function ProjectsSection() {
       </p>
 
       {createPortal(
-        <div ref={caseRef} className="case" role="dialog" aria-modal="true" aria-labelledby="case-title">
+        <div ref={caseRef} className="case" data-step={stepDir ?? undefined} role="dialog" aria-modal="true" aria-labelledby="case-title">
           {openId && k >= 0 && (
             <ProjectCase key={openId} project={featured[k]} presentation={PROJECT_PRESENTATION[openId]} index={k}
               prev={featured[(k + featured.length - 1) % featured.length]} next={featured[(k + 1) % featured.length]}
