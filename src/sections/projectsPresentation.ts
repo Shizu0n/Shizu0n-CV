@@ -61,8 +61,8 @@ export const PROJECT_PRESENTATION: Record<string, ProjectPresentation> = {
     year: '2026',
     kind: { en: 'AI agent', pt: 'Agente de IA' },
     headline: {
-      value: { en: '154 tests', pt: '154 testes' },
-      label: { en: 'plus 22 labeled cases as a regression harness', pt: 'mais 22 casos rotulados como regressão' },
+      value: { en: '22/22 (100%)', pt: '22/22 (100%)' },
+      label: { en: 'labeled regression cases on the real graph, plus 194 backend tests', pt: 'casos rotulados de regressão no grafo real, mais 194 testes de backend' },
     },
     glyph: 'loop',
     stage: 'loop',
@@ -71,8 +71,8 @@ export const PROJECT_PRESENTATION: Record<string, ProjectPresentation> = {
       pt: 'Um agente ReAct modelado como grafo de estados no LangGraph. Tem memória entre conversas, responde sobre documentos enviados citando a fonte e recusa quando não há evidência, descobre ferramentas via MCP e guarda cada execução como trace reproduzível, com tempo por etapa, tokens e fallback entre provedores.',
     },
     result: {
-      en: '154 backend tests and 22 labeled cases run as a regression harness. Code execution is isolated in a subprocess with AST validation. Everything runs on free tiers.',
-      pt: '154 testes de backend e 22 casos rotulados rodando como regressão. Execução de código isolada em subprocesso com validação de AST. Tudo em camadas gratuitas.',
+      en: '100% on 22 labeled regression cases against the real graph and 194 backend tests. Code execution is isolated in a subprocess with AST validation. Everything runs on free tiers.',
+      pt: '100% nos 22 casos rotulados de regressão no grafo real e 194 testes de backend. Execução de código isolada em subprocesso com validação de AST. Tudo em camadas gratuitas.',
     },
     demoNote: {
       en: 'Live on Vercel, opens in a few seconds.',
@@ -141,8 +141,8 @@ export const PROJECT_PRESENTATION: Record<string, ProjectPresentation> = {
     year: '2026',
     kind: { en: 'Offline-first PWA', pt: 'PWA offline-first' },
     headline: {
-      value: { en: '64 tests', pt: '64 testes' },
-      label: { en: 'offline sync validated on a physical Android phone', pt: 'sincronização offline validada em Android físico' },
+      value: { en: 'Idempotent sync', pt: 'Sync idempotente' },
+      label: { en: 'IndexedDB offline queue validated on physical Android (67 tests)', pt: 'fila offline em IndexedDB validada em Android físico (67 testes)' },
     },
     glyph: 'queue',
     stage: 'queue',
@@ -151,8 +151,8 @@ export const PROJECT_PRESENTATION: Record<string, ProjectPresentation> = {
       pt: 'Um marketplace instalável onde estudantes vendem ou doam itens usados. A leitura continua funcionando offline pelo service worker; anúncios criados offline esperam numa fila no IndexedDB com UUID gerado no cliente e sincronizam de forma idempotente quando a conexão volta. O fluxo foi validado em um Android físico.',
     },
     result: {
-      en: '64 tests. The API has zod contracts, JWT, owner checks, rate limiting and a guard that stops destructive tests from running on a remote database. Deployed on Vercel, Render and Neon.',
-      pt: '64 testes. A API tem contratos zod, JWT, checagem de dono, rate limit e uma trava que impede testes destrutivos em banco remoto. Deploy em Vercel, Render e Neon.',
+      en: '67 automated tests (42 API, 25 web). The API has zod contracts, JWT, owner checks, rate limiting and a guard that stops destructive tests from running on a remote database. Deployed on Vercel, Render and Neon.',
+      pt: '67 testes automatizados (42 de API e 25 de interface). A API tem contratos zod, JWT, checagem de dono, rate limit e uma trava que impede testes destrutivos em banco remoto. Deploy em Vercel, Render e Neon.',
     },
     demoNote: {
       en: 'The API runs on a free Render instance and can take up to a minute to wake.',
@@ -206,11 +206,11 @@ export const PROJECT_PRESENTATION: Record<string, ProjectPresentation> = {
   },
   'shizu0n-cv': {
     tier: 'more',
-    year: '2025',
+    year: '2026',
     kind: { en: 'This site', pt: 'Este site' },
     description: {
-      en: 'This portfolio. Its chat answers from my own project history: an intent classifier picks bundled context, Supabase pgvector adds retrieved chunks when available, and Gemini streams the answer over SSE, moving to the next free model (Flash-Lite, then Groq) when one fails. A 20-question eval checks its answers (required facts, no inflated titles): 17 passed in October 2026, answered by Gemini 2.5 Flash.',
-      pt: 'Este portfólio. O chat responde a partir do meu próprio histórico de projetos: um classificador de intenção escolhe o contexto embutido, o Supabase pgvector acrescenta trechos recuperados quando disponível, e o Gemini transmite a resposta via SSE, passando para o próximo modelo gratuito (Flash-Lite, depois Groq) quando um falha. Uma avaliação de 20 perguntas confere as respostas (fatos obrigatórios, nenhum cargo inflado): 17 passaram em outubro de 2026, respondidas pelo Gemini 2.5 Flash.',
+      en: 'This portfolio. Its chat answers from my own project history: an intent classifier picks bundled context, Supabase pgvector adds retrieved chunks when available, and Gemini streams the answer over SSE, moving to the next free model (Flash-Lite, then Groq) when one fails. A 20-question eval checks its answers (required facts, no inflated titles): 19 of 20 passed in October 2026, answered by Gemini 2.5 Flash.',
+      pt: 'Este portfólio. O chat responde a partir do meu próprio histórico de projetos: um classificador de intenção escolhe o contexto embutido, o Supabase pgvector acrescenta trechos recuperados quando disponível, e o Gemini transmite a resposta via SSE, passando para o próximo modelo gratuito (Flash-Lite, depois Groq) quando um falha. Uma avaliação de 20 perguntas confere as respostas (fatos obrigatórios, nenhum cargo inflado): 19 de 20 passaram em outubro de 2026, respondidas pelo Gemini 2.5 Flash.',
     },
     diagram: {
       tiers: [

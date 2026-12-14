@@ -5,8 +5,8 @@ import { chromium } from '@playwright/test'
 
 const RESULTS = [
   ['Phi-3 Mini text-to-SQL, exact match on 200 held-out questions', '2% → 73.5%'],
-  ['ReAct agent: backend tests, plus 22 labeled regression cases', '154 tests'],
-  ['CampusCycle offline-first PWA, sync validated on Android', '64 tests'],
+  ['ReAct agent: task and tool accuracy on labeled regression cases (194 tests)', '22/22 (100%)'],
+  ['CampusCycle offline-first PWA: API + offline queue suite, validated on Android', '67 tests'],
 ]
 
 const html = `<!doctype html><html><head><meta charset="utf-8">

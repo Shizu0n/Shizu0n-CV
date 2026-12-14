@@ -33,14 +33,16 @@
           "Estruturas de Dados",
           "Engenharia de Software",
           "POO",
-          "Banco de Dados"
+          "Banco de Dados",
+          "Inteligência Artificial"
         ],
         "en": [
           "Algorithms",
           "Data Structures",
           "Software Engineering",
           "OOP",
-          "Databases"
+          "Databases",
+          "Artificial Intelligence"
         ]
       }
     }
@@ -116,6 +118,7 @@
     "tools": [
       "Git",
       "GitHub",
+      "GitHub Actions",
       "Docker",
       "Vercel",
       "Render",

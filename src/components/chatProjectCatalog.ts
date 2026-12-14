@@ -22,8 +22,8 @@ const CHAT_PROJECT_ACTIONS: ChatProjectAction[] = [
     name: 'ReAct Agent',
     aliases: ['react agent', 'reactagent', 're-act agent', 'react-agent', 'agente react', 'langgraph agent', 'tool agent'],
     summary: {
-      en: 'Observable ReAct agent on $0 free-tier spend. LangGraph backend streams its full reasoning/action trace over SSE, with cross-conversation memory, cited document RAG, persisted replayable traces, MCP tool discovery, and a 100% eval baseline on 22 labeled cases.',
-      pt: 'Agente ReAct observável com US$ 0 de gasto. O backend LangGraph transmite o traço completo de raciocínio/ação via SSE, com memória entre conversas, RAG de documentos com citações, traces persistidos com replay, descoberta de ferramentas MCP e baseline de 100% em 22 casos avaliados.',
+      en: 'Observable ReAct agent on $0 free-tier spend. LangGraph backend streams its full reasoning/action trace over SSE, with cross-conversation memory, cited document RAG, persisted replayable traces, MCP tool discovery, 194 backend tests, and a 100% eval baseline on 22 labeled cases.',
+      pt: 'Agente ReAct observável com US$ 0 de gasto. O backend LangGraph transmite o traço completo de raciocínio/ação via SSE, com memória entre conversas, RAG de documentos com citações, traces persistidos com replay, descoberta de ferramentas MCP, 194 testes de backend e baseline de 100% em 22 casos avaliados.',
     },
     github: 'https://github.com/Shizu0n/ReAct-Agent',
     live: 'https://react-agent-ml.vercel.app',
@@ -75,7 +75,7 @@ const CHAT_PROJECT_ACTIONS: ChatProjectAction[] = [
     },
     github: 'https://github.com/Shizu0n/Shizu0n-CV',
     live: 'https://shizu0n.vercel.app',
-    stacks: ['React 19', 'TypeScript', 'Vite 7', 'Framer Motion 12', 'JavaScript', 'Vercel Functions', 'Server-Sent Events', 'Gemini API', 'Groq', 'Supabase', 'PostgreSQL', 'pgvector', 'ESLint', 'Prettier', 'Playwright']
+    stacks: ['React 19', 'TypeScript', 'Vite 7', 'JavaScript', 'Vercel Functions', 'Server-Sent Events', 'Gemini API', 'Groq', 'Supabase', 'PostgreSQL', 'pgvector', 'Vitest', 'GitHub Actions', 'ESLint', 'Prettier', 'Playwright']
   },
   {
     id: 'referral-system',

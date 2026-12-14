@@ -320,8 +320,8 @@
       "en": "It was built to present Paulo in a more authorial format, with stronger visual direction, GitHub integration, and a chatbot capable of answering contextual questions about his career and projects."
     },
     "solution": {
-      "pt": "Single-page app em React 19 e TypeScript, com hero scroll-driven, navegação responsiva, estatísticas do GitHub, contato com fallback e backend serverless para chat com múltiplos provedores e Supabase pgvector.",
-      "en": "A React 19 and TypeScript single-page app with a scroll-driven hero, responsive navigation, GitHub statistics, contact flow with fallback, and a serverless chat backend with multiple providers and Supabase pgvector."
+      "pt": "Single-page app em React 19 e TypeScript, com coluna única de resultados medidos, casos de projeto com estágios interativos e diagramas de arquitetura, cópia de email para contato e backend serverless para chat com múltiplos provedores e Supabase pgvector.",
+      "en": "A React 19 and TypeScript single-page app with a one-column measured-results layout, interactive project case studies with architecture diagrams, copyable email contact, and a serverless chat backend with multiple providers and Supabase pgvector."
     },
     "what_it_solves": {
       "pt": "Transforma o portfólio em uma experiência técnica mais explorável, unindo apresentação visual, contato e recuperação de conhecimento sobre Paulo e seus projetos.",
@@ -354,29 +354,30 @@
       "pt": "Integra dados do GitHub, envio de contato, múltiplos provedores de LLM e Supabase para RAG.",
       "en": "It integrates GitHub data, contact delivery, multiple LLM providers, and Supabase for RAG."
     },
-    "frontend_stack": ["React 19", "TypeScript", "Vite 7", "Framer Motion 12", "CSS"],
+    "frontend_stack": ["React 19", "TypeScript", "Vite 7", "CSS"],
     "backend_stack": ["Vercel Functions", "JavaScript", "Server-Sent Events", "Gemini API", "Groq"],
     "database_stack": ["Supabase", "PostgreSQL", "pgvector"],
-    "tooling_stack": ["ESLint", "Prettier", "TypeScript type-check", "Playwright", "Vercel"],
-    "all_stacks": ["React 19", "TypeScript", "Vite 7", "Framer Motion 12", "JavaScript", "Vercel Functions", "Server-Sent Events", "Gemini API", "Groq", "Supabase", "PostgreSQL", "pgvector", "ESLint", "Prettier", "Playwright"],
+    "tooling_stack": ["ESLint", "Prettier", "TypeScript type-check", "Vitest", "Playwright", "GitHub Actions", "Vercel"],
+    "all_stacks": ["React 19", "TypeScript", "Vite 7", "JavaScript", "Vercel Functions", "Server-Sent Events", "Gemini API", "Groq", "Supabase", "PostgreSQL", "pgvector", "Vitest", "GitHub Actions", "ESLint", "Prettier", "Playwright"],
     "metrics_engineering": {
       "api_surface": {
         "serverless_routes": ["/api/chat", "/api/health"],
-        "provider_chain": ["gemini", "groq"]
+        "provider_chain": ["gemini", "gemini-lite", "groq"]
       },
+      "unit_tests": 43,
       "modules": ["src/components", "src/contexts", "src/hooks", "src/sections", "api", "data", "scripts", "supabase/migrations"]
     },
     "metrics_functional": {
       "domain_areas": ["Portfolio presentation", "Project showcase", "Contact flow", "AI Q&A"],
-      "primary_flows": ["Read hero and sections", "Inspect GitHub-backed stats", "Browse selected projects", "Send contact message", "Ask questions in PT or EN"]
+      "primary_flows": ["Read hero and sections", "Inspect measured results and architecture diagrams", "Browse selected projects", "Copy contact email", "Ask questions in PT or EN"]
     },
     "strengths": ["Most polished frontend in the portfolio", "Live deploy and current maintenance", "Strongest AI and integration story", "Bilingual UX plus chat", "Good mix of product presentation and implementation depth", "Chat eval (npm run eval:chat): 19 of 20 questions passed in October 2026 on Gemini 2.5 Flash, scored on required facts and no inflated titles"],
-    "tradeoffs": ["Public-content site rather than a business CRUD system", "Chat accuracy depends on knowledge curation quality", "Local dev chat behavior depends on backend availability", "3 of the 20 eval questions failed in October 2026: answers left out TypeORM (Referral System) and the run trace (ReAct Agent), and one said its retrieved context lacked a fact instead of pointing to contact"],
+    "tradeoffs": ["Public-content site rather than a business CRUD system", "Chat accuracy depends on knowledge curation quality", "Local dev chat behavior depends on backend availability", "1 of the 20 eval questions failed in the October 2026 Flash run (en-nestjs omitted TypeORM before the November knowledge refresh)"],
     "reliability": {
       "pt": "Custo: roda inteiro em free tiers (Vercel, Supabase, Gemini/Groq). Latência: três camadas de cache reduzem chamadas e tempo de resposta, cache no servidor (TTL de 10 min) e no cliente por sessão, ambos só para a pergunta que abre a conversa, e cache de embeddings (em memória + tabela no Supabase). Falhas: rate limiting de 10 req/min por IP; cadeia de fallback de provedores (Gemini Flash → Flash-Lite → Groq) que passa ao próximo após qualquer erro; o enriquecimento vetorial degrada silenciosamente para o contexto local determinístico se Supabase/Gemini estiverem indisponíveis, o chat sempre responde; canário anti-injeção de prompt substitui respostas comprometidas por um aviso de segurança.",
       "en": "Cost: runs entirely on free tiers (Vercel, Supabase, Gemini/Groq). Latency: three cache layers cut calls and response time, a server-side response cache (10-min TTL) and a per-session client cache, both only for the question that opens a conversation, and an embedding cache (in-memory + Supabase table). Failures: 10 req/min per-IP rate limiting; the provider fallback chain (Gemini Flash → Flash-Lite → Groq) moves on after any provider error; vector enrichment degrades silently to the deterministic local context if Supabase/Gemini are unavailable, the chat always answers; a prompt-injection canary replaces compromised responses with a security notice."
     },
-    "recommendation_tags": ["react", "typescript", "frontend", "portfolio", "ai", "rag", "supabase", "vercel", "framer-motion"],
+    "recommendation_tags": ["react", "typescript", "frontend", "portfolio", "ai", "rag", "supabase", "vercel"],
     "evidence_sources": [
       { "kind": "local_repo", "locator": "AGENTS.md", "note": "Repository architecture snapshot and current stack." },
       { "kind": "github_description", "locator": "Shizu0n/Shizu0n-CV", "note": "Repository description confirms React + TypeScript + AI." },
@@ -414,7 +415,7 @@
       "pt": "Estudantes e membros da comunidade universitária que querem circular itens usados por venda ou doação.",
       "en": "Students and university community members who want to circulate used items through sales or donations."
     },
-    "key_features": ["Installable PWA", "Browse, search, and category or donation filters", "Create, update, sell, donate, and remove listings", "Offline read cache", "IndexedDB offline write queue", "Pending-to-published synchronization", "Client UUID idempotency", "Exclusive anonymous or JWT identity mode", "Ownership authorization", "Impact counter", "Responsive Xilo-Feira interface", "64 discovered automated tests"],
+    "key_features": ["Installable PWA", "Browse, search, and category or donation filters", "Create, update, sell, donate, and remove listings", "Offline read cache", "IndexedDB offline write queue", "Pending-to-published synchronization", "Client UUID idempotency", "Exclusive anonymous or JWT identity mode", "Ownership authorization", "Impact counter", "Responsive Xilo-Feira interface", "67 discovered automated tests"],
     "architecture": {
       "style": "Offline-first full-stack PWA",
       "pt": "Frontend React organizado por responsabilidades, service worker Workbox para shell e leituras offline, fila IndexedDB para escritas, transporte com contrato de identidade e API Express com validação zod, autorização, idempotência e persistência Prisma/PostgreSQL.",
@@ -442,7 +443,7 @@
     "tooling_stack": ["Vitest", "Supertest", "fake-indexeddb", "happy-dom", "Docker Compose", "Vercel", "Render", "UptimeRobot"],
     "all_stacks": ["React 19", "React Router 7", "Vite 6", "TypeScript", "PWA", "Workbox", "IndexedDB", "Node.js", "Express 4", "zod", "Prisma 6", "PostgreSQL", "Neon", "JWT", "bcrypt", "Vitest", "Supertest", "Vercel", "Render"],
     "metrics_engineering": {
-      "automated_tests": { "total_discovered": 64, "server": 39, "web": 25 },
+      "automated_tests": { "total_discovered": 67, "server": 42, "web": 25 },
       "deployment": { "frontend": "Vercel", "api": "Render", "database": "Neon PostgreSQL" },
       "modules": ["web/src", "web/src/lib/offlineQueue", "web/src/sw.ts", "server/src/routes", "server/src/middleware", "server/prisma"]
     },
@@ -470,8 +471,8 @@
     "display_name": "ReAct Agent",
     "status": "active",
     "aliases": ["react agent", "reactagent", "re-act agent", "react-agent", "agente react", "tool agent", "langgraph agent", "p01"],
-    "summary_pt": "Agente ReAct full-stack construído com US$ 0 de gasto em modelos/infra: LangGraph com traço de raciocínio/ação transmitido via SSE, memória entre conversas (checkpointer + long-term store em Postgres), RAG sobre documentos enviados pelo usuário com respostas citadas, traces persistidos e reexecutáveis com dashboard de histórico, e descoberta dinâmica de ferramentas via MCP, com baseline de avaliação de 100% em 22 casos rotulados e 154 testes de backend.",
-    "summary_en": "A full-stack ReAct agent built on $0 of model/infra spend: LangGraph with the reasoning/action trace streamed over SSE, cross-conversation memory (Postgres checkpointer + long-term store), RAG over user-uploaded documents with cited answers, persisted replayable traces with a history dashboard, and dynamic tool discovery over MCP, with a 100% evaluation baseline on 22 labeled cases and 154 backend tests.",
+    "summary_pt": "Agente ReAct full-stack construído com US$ 0 de gasto em modelos/infra: LangGraph com traço de raciocínio/ação transmitido via SSE, memória entre conversas (checkpointer + long-term store em Postgres), RAG sobre documentos enviados pelo usuário com respostas citadas, traces persistidos e reexecutáveis com dashboard de histórico, e descoberta dinâmica de ferramentas via MCP, com baseline de avaliação de 100% em 22 casos rotulados e 194 testes de backend.",
+    "summary_en": "A full-stack ReAct agent built on $0 of model/infra spend: LangGraph with the reasoning/action trace streamed over SSE, cross-conversation memory (Postgres checkpointer + long-term store), RAG over user-uploaded documents with cited answers, persisted replayable traces with a history dashboard, and dynamic tool discovery over MCP, with a 100% evaluation baseline on 22 labeled cases and 194 backend tests.",
     "problem": {
       "pt": "Agentes que usam ferramentas costumam expor apenas a resposta final, esquecem tudo entre conversas, alucinam sobre documentos e escondem o ciclo de raciocínio/ação, tornando o comportamento difícil de inspecionar, testar e operar.",
       "en": "Tool-using agents usually expose only the final answer, forget everything between conversations, hallucinate about documents, and hide the reasoning/action cycle, making behavior hard to inspect, test, and operate."
@@ -493,7 +494,7 @@
       "pt": "Engenheiros e desenvolvedores que precisam inspecionar e avaliar o comportamento de agentes que usam ferramentas.",
       "en": "Engineers and developers who need to inspect and evaluate the behavior of tool-using agents."
     },
-    "key_features": ["ReAct loop as a LangGraph StateGraph", "Streamed reasoning/action trace over SSE", "Cross-conversation memory: LangGraph PostgresSaver checkpointer + PostgresStore long-term store, with memory_read/memory_write as visible trace steps", "Document RAG: upload PDF/text, Gemini free embeddings (768-dim), pgvector retrieval, cited answers with a no-hallucination guard", "Persisted replayable run traces with per-step timing, token/cost usage, and provider-fallback capture", "Conversation-grouped history dashboard with restore and replay", "Dynamic MCP tool discovery from a companion FastMCP server over Streamable HTTP", "Free-provider fallback chain: Gemini → Groq → GitHub Models", "Per-conversation threads with New chat and in-prompt document upload", "Tooling: web search, sandboxed Python execution, math", "Evaluation harness over the real graph: 100% task success and tool selection on 22 labeled cases", "154 backend unit tests", "Free-tier resilience: keep-alive cron, embedding batching with 429 backoff, graceful degradation"],
+    "key_features": ["ReAct loop as a LangGraph StateGraph", "Streamed reasoning/action trace over SSE", "Cross-conversation memory: LangGraph PostgresSaver checkpointer + PostgresStore long-term store, with memory_read/memory_write as visible trace steps", "Document RAG: upload PDF/text, Gemini free embeddings (768-dim), pgvector retrieval, cited answers with a no-hallucination guard", "Persisted replayable run traces with per-step timing, token/cost usage, and provider-fallback capture", "Conversation-grouped history dashboard with restore and replay", "Dynamic MCP tool discovery from a companion FastMCP server over Streamable HTTP", "Free-provider fallback chain: Gemini → Groq → GitHub Models", "Per-conversation threads with New chat and in-prompt document upload", "Tooling: web search, sandboxed Python execution, math", "Evaluation harness over the real graph: 100% task success and tool selection on 22 labeled cases", "194 backend unit tests", "Free-tier resilience: keep-alive cron, embedding batching with 429 backoff, graceful degradation"],
     "architecture": {
       "style": "Agent backend plus streaming inspection frontend on a single Postgres backbone",
       "pt": "Grafo de estado LangGraph de 2 nós compilado por build_graph(), camada de LLMs com fallback de provedores gratuitos e rastreio de uso, ferramentas nativas + memória + RAG + MCP executadas no tool_node, persistência unificada em Supabase Postgres/pgvector (checkpointer, long-term store, documentos, traces) e API FastAPI que emite eventos SSE para hooks e painéis React dedicados, com separação user_id/thread_id (identidade estável por navegador vs. thread por conversa).",
@@ -522,12 +523,12 @@
     "all_stacks": ["Python", "LangGraph", "FastAPI", "Server-Sent Events", "Supabase", "PostgreSQL", "pgvector", "Model Context Protocol", "Gemini API", "Groq", "GitHub Models", "React 19", "Vite", "TypeScript", "TailwindCSS", "Framer Motion", "Radix UI", "Tavily", "Uvicorn", "LLM Agents", "Retrieval-Augmented Generation", "Agent Memory"],
     "metrics_engineering": {
       "graph": {
-        "nodes": 550,
-        "internal_edges": 913,
-        "communities": 39
+        "nodes": 1037,
+        "internal_edges": 1710,
+        "communities": 72
       },
       "testing": {
-        "backend_unit_tests": 154,
+        "backend_unit_tests": 194,
         "eval_cases": 22,
         "eval_task_success_pct": 100,
         "eval_tool_selection_pct": 100
@@ -538,7 +539,7 @@
       "domain_areas": ["Agent orchestration", "Tool execution", "Cross-conversation memory", "Document RAG", "Trace observability", "MCP tool discovery", "Evaluation"],
       "primary_flows": ["Send a prompt", "Run the ReAct loop", "Call tools", "Read and write long-term memory", "Upload a document and ask cited questions about it", "Stream reasoning/action trace", "Replay a past run from history", "Discover MCP tools", "Run labeled evaluation cases"]
     },
-    "strengths": ["Reasoning/tool trace treated as a first-class product surface", "Cross-conversation memory with memory operations visible in the trace", "Document RAG with cited answers and a no-hallucination guard", "Persisted replayable traces with provider-fallback capture", "Dynamic MCP tool discovery rendered identically to native tools", "100% evaluation baseline on 22 labeled cases plus 154 backend tests", "Entire system operated on $0 free-tier spend", "Live public deployment"],
+    "strengths": ["Reasoning/tool trace treated as a first-class product surface", "Cross-conversation memory with memory operations visible in the trace", "Document RAG with cited answers and a no-hallucination guard", "Persisted replayable traces with provider-fallback capture", "Dynamic MCP tool discovery rendered identically to native tools", "100% evaluation baseline on 22 labeled cases plus 194 backend tests", "Entire system operated on $0 free-tier spend", "Live public deployment"],
     "tradeoffs": ["Python execution remains the most sensitive security surface despite subprocess isolation", "Model-provider APIs and embedding quotas are unstable external dependencies", "No end-user authentication layer (anonymous browser-scoped identity)"],
     "reliability": {
       "pt": "Custo: US$ 0 total, operação inteira em free tiers (Gemini, Groq, GitHub Models, Supabase, Vercel), com a restrição tratada como parte da engenharia. Latência: cada passo do trace registra elapsed_ms, tokens e custo estimado via UsageTracker. Falhas: cadeia de fallback de provedores (Gemini → Groq → GitHub Models) com eventos de fallback capturados no trace; rate limiting de 10 req/min/IP (slowapi); loop limitado a 10 iterações; cron keep-alive na Vercel evita a pausa de 7 dias do Supabase free; batching de embeddings com backoff em 429; degradação graciosa, sem pool/store de banco, o agente continua respondendo sem memória/RAG em vez de quebrar.",

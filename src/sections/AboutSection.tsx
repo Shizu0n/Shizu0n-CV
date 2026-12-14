@@ -17,6 +17,7 @@ const SOFTWARE_SKILLS: Skill[] = [
   { name: 'PostgreSQL, pgvector', usedIn: 'ReAct Agent' },
   { name: 'TypeScript, React, PWA', usedIn: 'CampusCycle' },
   { name: 'Express, Prisma, Docker', usedIn: 'CampusCycle' },
+  { name: 'GitHub Actions (CI/CD)', usedIn: 'Shizu0n CV' },
   { name: 'NestJS, JWT', usedIn: 'Referral System' },
   { name: 'Java, Spring Boot', usedIn: 'Gym Management' },
   { name: 'MySQL, SQL', usedIn: 'Delivery System' },

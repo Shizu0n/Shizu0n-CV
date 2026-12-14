@@ -143,7 +143,8 @@ export default function ProjectsSection() {
       document.body.classList.remove('is-locked')
       for (const e of document.querySelectorAll<HTMLElement>('#main-content, .nav')) e.inert = false
       const back = returnTo.current && document.contains(returnTo.current) ? returnTo.current : card
-      back?.focus({ preventScroll: true })
+      const focusTarget = back?.matches('a, button') ? back : back?.querySelector<HTMLElement>('a.card-hit') ?? back
+      focusTarget?.focus({ preventScroll: true })
     }
     if (reduceMotion() || !r || r.bottom < 0 || r.top > innerHeight) finish()
     else {
@@ -161,12 +162,15 @@ export default function ProjectsSection() {
   useEffect(() => {
     // Any link to a case (the hero's results, the cards) opens it in place instead of jumping.
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element).closest?.(`a[href^="${CASE_PREFIX}"]`)
+      const target = e.target as Element
+      if (target.closest?.(`a:not([href^="${CASE_PREFIX}"])`)) return
+      const a = target.closest?.(`a[href^="${CASE_PREFIX}"]`)
+        ?? target.closest?.('.card')?.querySelector?.(`a[href^="${CASE_PREFIX}"]`)
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return
       const id = parseCaseHash(a.getAttribute('href') ?? '', featuredIds)
       if (!id) return
       e.preventDefault()
-      open(id, { from: a as HTMLElement })
+      open(id, { from: (a.closest('.card') ?? a) as HTMLElement })
     }
     const onPop = () => {
       const id = parseCaseHash(location.hash, featuredIds)
@@ -202,7 +206,7 @@ export default function ProjectsSection() {
           const p = PROJECT_PRESENTATION[project.id]
           return (
             <div key={project.id} className="card-slot">
-              <a className="card" id={`card-${project.id}`} href={caseHash(project.id)}>
+              <article className="card" id={`card-${project.id}`}>
                 <div>
                   <div className="card-head t-label"><span>0{index + 1}</span><span>{p.year}</span></div>
                   <h3 className="card-name">{project.name}</h3>
@@ -214,11 +218,19 @@ export default function ProjectsSection() {
                     {p.headline && (
                       <p className="card-result"><strong>{p.headline.value[language]}</strong><span>{p.headline.label[language]}</span></p>
                     )}
-                    <span className="card-open t-label">{t('projects.open')} <span aria-hidden="true">↗</span></span>
+                    <div className="card-actions">
+                      <a className="card-open card-hit t-label" href={caseHash(project.id)}>
+                        {t('projects.open')} <span aria-hidden="true">↗</span>
+                      </a>
+                      <a className="card-code text-link t-label" href={project.github} target="_blank" rel="noopener noreferrer"
+                        aria-label={`${project.name}: ${t('projects.code')}`}>
+                        GitHub <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
                   </div>
                   {p.glyph && <CardGlyph glyph={p.glyph} />}
                 </div>
-              </a>
+              </article>
             </div>
           )
         })}

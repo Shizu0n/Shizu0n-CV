@@ -57,10 +57,10 @@ const translations = {
     'hero.results.caption': 'Measured results',
     'hero.results.1.what': 'Phi-3 Mini text-to-SQL, exact match on 200 held-out questions',
     'hero.results.1.value': '2% → 73.5%',
-    'hero.results.2.what': 'ReAct agent: backend tests, plus 22 labeled cases as a regression harness',
-    'hero.results.2.value': '154 tests',
-    'hero.results.3.what': 'CampusCycle offline-first PWA, sync validated on a physical Android phone',
-    'hero.results.3.value': '64 tests',
+    'hero.results.2.what': 'ReAct agent: task and tool accuracy on labeled regression cases (194 tests)',
+    'hero.results.2.value': '22/22 (100%)',
+    'hero.results.3.what': 'CampusCycle offline-first PWA: API and offline queue suite, validated on Android',
+    'hero.results.3.value': '67 tests',
 
     // About
     'about.title': 'About',
@@ -89,8 +89,8 @@ const translations = {
     'projects.screenshot.alt': 'Screenshot of {name}',
     'projects.diagram': 'Architecture of {name}',
     'projects.architecture': 'How it is built',
-    'projects.more.title': 'Smaller projects',
-    'projects.more.body': 'Earlier full-stack and backend work, without a hosted demo: how each one is built.',
+    'projects.more.title': 'This site and earlier systems',
+    'projects.more.body': 'The architecture of this portfolio (live here, with its own RAG chat and 20-case eval) alongside earlier full-stack and backend work.',
     'projects.archive.link': 'All repositories on GitHub',
 
     // Case panel
@@ -169,10 +169,10 @@ const translations = {
     'hero.results.caption': 'Resultados medidos',
     'hero.results.1.what': 'Phi-3 Mini texto para SQL, exact match em 200 perguntas de validação',
     'hero.results.1.value': '2% → 73,5%',
-    'hero.results.2.what': 'Agente ReAct: testes de backend, mais 22 casos rotulados como regressão',
-    'hero.results.2.value': '154 testes',
-    'hero.results.3.what': 'CampusCycle, PWA offline-first, sincronização validada em Android físico',
-    'hero.results.3.value': '64 testes',
+    'hero.results.2.what': 'Agente ReAct: acerto de tarefa e ferramenta nos casos de regressão (194 testes)',
+    'hero.results.2.value': '22/22 (100%)',
+    'hero.results.3.what': 'CampusCycle, PWA offline-first: suíte de API e fila offline, validada em Android',
+    'hero.results.3.value': '67 testes',
 
     // About
     'about.title': 'Sobre',
@@ -201,8 +201,8 @@ const translations = {
     'projects.screenshot.alt': 'Captura de tela de {name}',
     'projects.diagram': 'Arquitetura de {name}',
     'projects.architecture': 'Como é construído',
-    'projects.more.title': 'Projetos menores',
-    'projects.more.body': 'Trabalhos anteriores de full-stack e backend, sem demo hospedada: como cada um é construído.',
+    'projects.more.title': 'Este site e sistemas anteriores',
+    'projects.more.body': 'A arquitetura deste portfólio (no ar aqui, com chat RAG próprio e avaliação de 20 casos) e trabalhos anteriores de full-stack e backend.',
     'projects.archive.link': 'Todos os repositórios no GitHub',
 
     // Case panel
@@ -247,25 +247,16 @@ interface TranslationProviderProps {
 }
 
 export const TranslationProvider: React.FC<TranslationProviderProps> = ({ children }) => {
-  const [language, setLanguage] = useState<Language>('en')
-
-  // Load persisted language on mount
-  useEffect(() => {
+  const [language, setLanguage] = useState<Language>(() => {
     try {
       const savedLang = localStorage.getItem('shizu0n_lang') as Language
-      if (savedLang && (savedLang === 'en' || savedLang === 'pt')) {
-        setLanguage(savedLang)
-      } else {
-        // Auto-detect based on navigator
-        const browserLang = navigator.language.toLowerCase()
-        if (browserLang.startsWith('pt')) {
-          setLanguage('pt')
-        }
-      }
-    } catch (e) {
-      // Ignorar erros do localStorage
+      if (savedLang === 'en' || savedLang === 'pt') return savedLang
+      if (typeof navigator !== 'undefined' && navigator.language.toLowerCase().startsWith('pt')) return 'pt'
+    } catch {
+      // Ignore localStorage/navigator errors
     }
-  }, [])
+    return 'en'
+  })
 
   useEffect(() => {
     document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en'
