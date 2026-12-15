@@ -41,6 +41,22 @@ async function embedWithRetry(model, content, attempts = 3) {
   }
 }
 
+// A free-tier project that was idle answers from Supabase's hibernation pool (Cloudflare 526,
+// an HTML page) for a minute or two while it wakes up. Retry the first read instead of failing.
+async function readChunksWithRetry(attempts = 8, delayMs = 20000) {
+  for (let attempt = 1; ; attempt += 1) {
+    const { data, error } = await supabase.from('chunks').select('id, content, metadata');
+    if (!error) return data;
+    const message = String(error.message || '');
+    const waking = message.includes('<!DOCTYPE html') || /\b5\d\d\b/.test(message);
+    if (!waking || attempt >= attempts) {
+      throw new Error(`Supabase read failed: ${message.slice(0, 200)}`);
+    }
+    console.log(`Supabase not ready (attempt ${attempt}/${attempts}), waiting ${delayMs / 1000}s...`);
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+  }
+}
+
 const metadataOf = (chunk) => ({
   chunk_id: chunk.id,
   type: chunk.type,
@@ -61,10 +77,7 @@ async function main() {
   console.log(`Starting RAG ingestion for ${chunks.length} chunks...`);
   const model = genAI.getGenerativeModel({ model: 'gemini-embedding-001' });
 
-  const { data: rows, error: readError } = await supabase.from('chunks').select('id, content, metadata');
-  if (readError) {
-    throw readError;
-  }
+  const rows = await readChunksWithRetry();
   const current = new Map(rows.filter((row) => row.metadata?.chunk_id).map((row) => [row.metadata.chunk_id, row]));
 
   const keep = new Set();
